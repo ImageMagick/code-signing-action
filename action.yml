@@ -1,5 +1,5 @@
 name: Code Signing
-description: Sign files using Azure Trusted Signing
+description: Sign files using Azure Artifact Signing
 inputs:
   client-id:
     description: Azure Client ID
