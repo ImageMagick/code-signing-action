@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 
-name: main
+name: Main
 jobs:
   test-signing:
     name: Test code-signing action
