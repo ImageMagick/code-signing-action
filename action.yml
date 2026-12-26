@@ -7,6 +7,9 @@ inputs:
     description: Azure Tenant ID
   subscription-id:
     description: Azure Subscription ID
+  disable-code-signing:
+    description: Disable code signing when set to true
+    default: 'false'
   directory:
     description: Directory containing files to sign
     required: true
@@ -21,7 +24,7 @@ runs:
       id: should_sign
       shell: pwsh
       env:
-        DISABLE_CODE_SIGNING: ${{ vars.DISABLE_CODE_SIGNING }}
+        DISABLE_CODE_SIGNING: ${{ inputs.disable-code-signing }}
       run: |
         $shouldSign = $true
 
