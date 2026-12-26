@@ -20,8 +20,15 @@ runs:
     - name: Check if signing should be performed
       id: should_sign
       shell: pwsh
+      env:
+        DISABLE_CODE_SIGNING: ${{ vars.DISABLE_CODE_SIGNING }}
       run: |
         $shouldSign = $true
+
+        if ($env:DISABLE_CODE_SIGNING -eq "true") {
+          echo "Code signing is disabled"
+          $shouldSign = $false
+        }
 
         if ("${{inputs.client-id}}" -eq "") {
           echo "Missing required value: client-id"

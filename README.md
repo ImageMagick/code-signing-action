@@ -4,7 +4,7 @@ A GitHub composite action that signs executable and library files with Azure Art
 
 This action is maintained for internal ImageMagick use. It is not a general-purpose code-signing action because the Azure Artifact Signing account and certificate profile are hard-coded to ImageMagick resources.
 
-The action is intended for Windows GitHub Actions runners. It signs files only when `client-id`, `tenant-id`, and `subscription-id` are all provided.
+The action is intended for Windows GitHub Actions runners. It signs files only when `client-id`, `tenant-id`, and `subscription-id` are all provided and the `DISABLE_CODE_SIGNING` configuration variable is not `true`.
 
 ## Internal usage
 
@@ -36,7 +36,7 @@ steps:
 | `directory` | Yes | Base directory containing the files to sign. |
 | `files` | Yes | Space-separated file patterns to sign, such as `*.exe *.dll`. |
 
-The Azure login and signing steps are skipped when any Azure identity input is missing.
+The Azure login and signing steps are skipped when any Azure identity input is missing or when the `DISABLE_CODE_SIGNING` Actions configuration variable is set to `true`. The variable can be configured at the organization, repository, or environment level of the calling workflow.
 
 ## Azure configuration
 
